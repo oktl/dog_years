@@ -1,0 +1,25 @@
+[project]
+name = "dog-years"
+version = "1.0.0"
+description = "How old is your dog, in dog years?"
+requires-python = ">=3.13"
+dependencies = [
+    "flet-charts==0.86.3",
+    "flet[all]==0.86.3",
+    "python-dateutil>=2.9.0.post0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.16.0",
+]
+
+[tool.flet]
+app.module = "main"
+
+[tool.ruff]
+line-length = 90
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
