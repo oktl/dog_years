@@ -210,13 +210,17 @@ async def main(page: ft.Page):
     async def quit_app(e=None):
         await page.window.close()  # Window.close is a coroutine
 
+    async def escape_action(e=None):
+        if page.pop_dialog() is None:  # nothing open to close, so quit instead
+            await quit_app()
+
     async def on_keyboard(e: ft.KeyboardEvent):
         actions = {
             "F1": show_help,
             "F2": show_about,
             "F12": toggle_graph,
             "Delete": clear,
-            "Escape": quit_app,
+            "Escape": escape_action,
             "F4": quit_app,
             "Enter": show,
         }
